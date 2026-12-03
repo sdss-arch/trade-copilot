@@ -38,7 +38,7 @@ class TestLinkAndEmail(unittest.TestCase):
           <body>
             <script id="__NEXT_DATA__" type="application/json">{json.dumps(next_payload)}</script>
             <a href="mailto:s.lee@acme-ind.example">Sales</a>
-            <p>Backup: procurement [at] acme-ind [dot] com</p>
+            <p>Backup: procurement [at] acme-ind [dot] example</p>
             <a href="/contact">Contact Purchasing</a>
           </body>
         </html>
@@ -64,7 +64,9 @@ class TestLinkAndEmail(unittest.TestCase):
         self.assertEqual(
             classify_email("personal@yahoo.com", is_public_website=False), "private_unsolicited"
         )
-        self.assertEqual(hash_email(" J.Miller@Acme-Ind.com "), hash_email("j.miller@acme-ind.example"))
+        self.assertEqual(
+            hash_email(" J.Miller@Acme-Ind.example "), hash_email("j.miller@acme-ind.example")
+        )
 
         ok_us, _ = evaluate_outreach_policy("corporate_biz", "US_CANSPAM", 0.85, "VALID")
         self.assertTrue(ok_us)
