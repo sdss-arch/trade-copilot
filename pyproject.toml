@@ -44,6 +44,7 @@ api = [
 ]
 dev = [
     "pip-licenses>=5.0.0,<6.0.0",
+    "Pillow>=10.0.0,<14.0.0",
 ]
 
 [tool.setuptools.packages.find]

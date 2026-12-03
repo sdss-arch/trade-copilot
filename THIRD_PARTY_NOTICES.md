@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-This project uses permissive open-source dependencies only (MIT, Apache-2.0, BSD, PSF, MPL-2.0).
+This project uses permissive open-source dependencies only (MIT, Apache-2.0, BSD, PSF, MPL-2.0, HPND).
 Run `python scripts/check_licenses.py --extras api,docs` before shipping to ensure no GPL/AGPL transitive dependencies are introduced.
 
 Key upstream open-source libraries used or optionally integrated:
@@ -14,3 +14,4 @@ Key upstream open-source libraries used or optionally integrated:
 - pypdf (BSD-3-Clause License) - optional `[docs]` extra
 - python-docx (MIT License) - optional `[docs]` extra
 - pypdfium2 (Apache-2.0 / BSD-3-Clause Dual License) - optional `[docs]` extra
+- Pillow (HPND License) - optional `[dev]` extra, used by tests to generate fixture images
