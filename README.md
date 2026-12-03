@@ -27,17 +27,11 @@ review steps, exposed through a CLI and a FastAPI service.
 | RFQ triage | Extract requirements from text, PDF or drawings and prepare a quotation reply | Price, payment terms and lead time |
 | Account reactivation | Use factory events to prepare outreach to dormant accounts | Reactivation approval |
 
-## Design
+## Architecture
 
-```mermaid
-flowchart LR
-    Entry["CLI / HTTP API"] --> Workflows["Sales and RFQ workflows"]
-    Workflows --> Kernel["Workflow kernel"]
-    Kernel --> State["SQLite state and checkpoints"]
-    Workflows --> Review["Human review"]
-    Review --> Workflows
-    Workflows --> Providers["LLM / email verification / ESP"]
-```
+[![Technical framework](docs/diagrams/technical-framework.png)](docs/diagrams/technical-framework.svg)
+
+[Execution logic](docs/diagrams/README.md#技术逻辑图) · [Business architecture](docs/diagrams/README.md#业务架构图)
 
 - **Persisted execution** — checkpoints, approval pauses and timer-based resumption.
 - **Grounded outreach** — factory-fact assertions, sending policies and suppression checks.

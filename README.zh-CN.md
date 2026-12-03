@@ -27,17 +27,11 @@ Trade Copilot 为买家调研、开发信审核与报价准备提供 Python 工�
 | RFQ 研判 | 从文本、PDF 或图纸中提取需求，准备报价回复 | 单价、付款条件与交期确认 |
 | 客户再激活 | 根据工厂事件，为沉睡客户准备再次触达 | 再激活批准 |
 
-## 设计概览
+## 技术架构
 
-```mermaid
-flowchart LR
-    Entry["命令行 / HTTP API"] --> Workflows["客户开发与 RFQ 工作流"]
-    Workflows --> Kernel["工作流内核"]
-    Kernel --> State["SQLite 状态与检查点"]
-    Workflows --> Review["人工审核"]
-    Review --> Workflows
-    Workflows --> Providers["模型 / 邮箱验证 / ESP"]
-```
+[![技术框架图](docs/diagrams/technical-framework.png)](docs/diagrams/technical-framework.svg)
+
+[技术逻辑图](docs/diagrams/README.md#技术逻辑图) · [业务架构图](docs/diagrams/README.md#业务架构图)
 
 - **状态持久化**：保存检查点，支持暂停审批与定时恢复。
 - **事实约束**：通过工厂事实断言、发送策略和抑制名单检查开发信。
