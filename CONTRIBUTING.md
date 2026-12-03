@@ -6,16 +6,14 @@ more than raw agent autonomy.
 
 ## Development setup
 
-Requirements: Python 3.12+.
+Follow the [installation guide](docs/getting-started.md#install), then install the
+development extras:
 
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -e ".[api,docs,dev]"
-cp .env.example .env   # optional; never commit .env
+python -m pip install -e ".[api,docs,dev]"
 ```
+
+Configuration and workflow examples live in the [documentation index](docs/README.md).
 
 ## Before opening a pull request
 
@@ -41,12 +39,7 @@ All three commands must pass. CI runs the same checks on Python 3.12.
 
 ## Commit messages
 
-Use short imperative subjects, for example:
-
-```text
-Add circuit breaker to domain health manager
-Fix HMAC verification for empty payloads
-```
+Use one concise subject line. Keep change rationale out of commit messages.
 
 ## Pull requests
 

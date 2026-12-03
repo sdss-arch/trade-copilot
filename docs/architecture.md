@@ -1,5 +1,7 @@
 # Architecture
 
+[Documentation](README.md) / Architecture
+
 This document describes how the kernel is put together and how the Track A workflows use
 it. It is intentionally implementation-oriented; product and business material lives
 outside this repository.
@@ -13,8 +15,8 @@ outside this repository.
   code, not by prompt instructions. LLM output is treated as untrusted input.
 - **Cost-aware enrichment.** External lookups run as a declarative waterfall ordered by
   cost, short-circuiting on verification gates and caching facts that are already known.
-- **Auditable memory.** Entities, relations, facts and outreach signals are stored in an
-  append-only ledger, with hash-based suppression for GDPR erasure requests.
+- **Auditable memory.** Entities, relations, facts and outreach signals are persisted,
+  with a signal ledger and hash-based suppression for erasure requests.
 
 ## Tech stack
 
@@ -31,8 +33,8 @@ outside this repository.
 | Outreach | Instantly / Smartlead / MillionVerifier | ESP dispatch and email verification |
 | Tooling | `unittest`, GitHub Actions, CodeQL, Dependabot | tests, CI, static security analysis |
 
-Every provider client has a `noop` implementation, so the kernel and test suite run without
-network access or credentials.
+Model, email-verification and ESP clients provide no-op implementations. The test suite
+runs offline; website and DNS lookups can still use the network during normal execution.
 
 ## System overview
 
@@ -311,8 +313,9 @@ stateDiagram-v2
     FAILED --> [*]
 ```
 
-Cancellation and checkpoint writes are atomic, so a crash or duplicate worker cannot
-double-send an outreach email.
+Cancellation updates are atomic and node transitions persist checkpoints. External sends
+are not transactionally coupled to checkpoint writes; exactly-once delivery and concurrent
+worker execution are not guaranteed.
 
 ### Assertions (`app/kernel/assertions.py`)
 
@@ -397,27 +400,10 @@ Supporting modules:
 
 ## Control plane
 
-`app/api/routes.py` exposes the kernel over HTTP:
-
-| Method | Path | Auth |
-| :--- | :--- | :--- |
-| `GET` | `/health` | none |
-| `POST` | `/api/v1/factories` | admin key |
-| `POST` | `/api/v1/trade/shipments` | admin key |
-| `POST` | `/api/v1/workflows/account/start` | admin key |
-| `POST` | `/api/v1/workflows/rfq/start` | admin key |
-| `POST` | `/api/v1/workflows/{run_id}/signal` | admin key |
-| `POST` | `/api/v1/events/factory` | admin key |
-| `GET` | `/api/v1/eval/signals` | admin key |
-| `POST` / `GET` | `/api/v1/domains` | admin key |
-| `POST` | `/api/v1/webhooks/esp/{provider}` | HMAC signature |
-| `POST` | `/api/v1/scheduler/tick` | admin key |
-| `GET` | `/api/v1/memory/search` | admin key |
-| `POST` | `/api/v1/suppression` | admin key |
-
-Admin authentication accepts `X-API-Key: <key>` or `Authorization: Bearer <key>` and is
-only enforced when `ADMIN_API_KEY` is set. ESP webhooks require an HMAC-SHA256 signature
-over the raw request body using `ESP_WEBHOOK_SECRET`.
+`app/api/routes.py` exposes the workflows and supporting services through FastAPI.
+Management routes use an optional shared admin key; ESP webhooks use an optional HMAC
+secret. Each check is enabled only when its secret is configured. Endpoint and header
+contracts are maintained in the [HTTP API reference](api.md).
 
 ## Deployment topology
 
@@ -434,26 +420,9 @@ flowchart LR
 adapter and migration are present for production work, but the FastAPI runtime currently
 uses `KernelStore` (SQLite).
 
-## Configuration
+## Further reading
 
-Configuration is read from environment variables, falling back to `.env` (see
-`.env.example`). Important groups:
-
-- storage: `SQLITE_DB_PATH`, `DATABASE_URL`, `REDIS_URL`
-- outreach: `ESP_PROVIDER`, `ESP_API_KEY`, `ESP_CAMPAIGN_ID`, `ESP_WEBHOOK_SECRET`
-- verification: `EMAIL_VERIFIER_PROVIDER`, `EMAIL_VERIFIER_API_KEY`
-- LLM/VLM: `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `VLM_MODEL`
-- security: `ADMIN_API_KEY`
-
-Every external provider defaults to `noop`; the kernel remains fully testable without
-keys or network access.
-
-## Testing
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-The suite covers crash recovery, checkpoint/idempotency, GDPR erasure, SSRF rejection,
-CAPTCHA escalation, assertion violations, HMAC auth, vector memory fallback, VLM RFQ
-handling and HTTP integration. Tests are offline by design.
+- [Getting started](getting-started.md): installation, workflow walkthrough and checks.
+- [Configuration](configuration.md): environment variables and provider behavior.
+- [HTTP API](api.md): endpoint contracts and authentication.
+- [Deployment](deployment.md): containers, persistence and current limits.
