@@ -42,7 +42,87 @@
 - FastAPI 控制面：管理员 API Key 与 HMAC 签名的 ESP webhook。
 - 离线黄金评测集与 22 个单元/集成测试。
 
+## 技术栈
+
+| 层次 | 选型 |
+| :--- | :--- |
+| 语言 / 运行时 | Python 3.12+、`asyncio` |
+| HTTP 控制面 | FastAPI + Uvicorn |
+| 数据模型 | Pydantic v2 |
+| 默认存储 | SQLite（`sqlite3`），零配置、完全离线 |
+| 生产存储 | PostgreSQL 16 + `pgvector` 结构与异步适配器（尚未接入 API 运行时） |
+| HTTP / 抓取 | `httpx`、BeautifulSoup4 |
+| 文档处理 | `pypdf`、`python-docx`、`pypdfium2`；测试图片用 Pillow |
+| LLM / VLM | 任意 OpenAI 兼容的对话或视觉接口 |
+| 触达提供商 | Instantly、Smartlead、MillionVerifier（默认 `noop`） |
+| 交付 | Docker（非 root 镜像）与 Docker Compose |
+| 质量 | `unittest`、GitHub Actions、CodeQL、Dependabot |
+
 ## 架构
+
+```mermaid
+flowchart TB
+    subgraph Clients["客户端"]
+        CLI["CLI<br/>app.cli"]
+        HTTP["HTTP 客户端"]
+        ESPWH["ESP webhook"]
+    end
+
+    subgraph ControlPlane["控制面"]
+        API["FastAPI 路由<br/>管理员 API Key + HMAC"]
+        SCHED["调度 tick<br/>定时器扫描"]
+    end
+
+    subgraph Kernel["内核 · app/kernel"]
+        WF["持久化工作流引擎<br/>检查点 · 中断 · 定时器"]
+        WFALL["瀑布流引擎<br/>按成本排序补全"]
+        ASSERT["断言内核<br/>硬事实 · 合规"]
+        AGENT["Agent 运行时<br/>工具 · 自修复"]
+        ONTO["本体 + 记忆<br/>HARD_FACT · EPISODIC · PROCEDURAL"]
+        STORE["KernelStore<br/>默认 SQLite"]
+    end
+
+    subgraph TrackA["Track A · app/track_a"]
+        SDR["客户开发"]
+        RFQ["RFQ 研判"]
+        REACT["再激活"]
+    end
+
+    subgraph Providers["外部提供商 · 默认 noop"]
+        LLM["OpenAI 兼容<br/>LLM / VLM"]
+        VERIFY["邮箱验证<br/>MillionVerifier"]
+        SEND["ESP<br/>Instantly / Smartlead"]
+        WEB["官网 · DNS · 海关数据"]
+    end
+
+    CLI --> WF
+    CLI --> ONTO
+    HTTP --> API
+    ESPWH --> API
+    API --> WF
+    API --> ONTO
+    SCHED --> WF
+
+    WF --> SDR
+    WF --> RFQ
+    WF --> REACT
+    SDR --> WFALL
+    SDR --> AGENT
+    SDR --> ASSERT
+    RFQ --> AGENT
+    REACT --> SEND
+
+    WFALL --> ONTO
+    ASSERT --> ONTO
+    AGENT --> ONTO
+    ONTO --> STORE
+
+    SDR --> WEB
+    SDR --> VERIFY
+    SDR --> SEND
+    AGENT --> LLM
+    RFQ --> LLM
+```
 
 ```text
 app/
@@ -55,7 +135,47 @@ app/
   cli.py       命令行入口
 ```
 
-模块级设计见 [docs/architecture.md](docs/architecture.md)。
+模块级设计、数据模型与详细流程图见 [docs/architecture.md](docs/architecture.md)。
+
+## 核心工作流
+
+### 客户开发
+
+```mermaid
+flowchart TD
+    A["开始<br/>公司域名 + 工厂知识库"] --> B["enrich_kp<br/>海关信号 + 实体写入"]
+    B --> C["按成本排序的瀑布流<br/>缓存 → DNS/MX → 抓取 → 模式推断 → 人工表单"]
+    C --> D{"找到已验证 KP 邮箱？"}
+    D -- 否 --> E["中断<br/>PROVIDE_KP_EMAIL_OR_MANUAL_FORM"]
+    E -- 人工提供邮箱 --> F
+    E -- HUMAN_REJECTED --> X["取消"]
+    D -- 是 --> F["draft_outreach<br/>SDR Agent + 断言自修复"]
+    F --> G["assert_and_gate<br/>硬事实 · 页脚 · 报价锁定 · 发信池隔离"]
+    G -- 违规 --> X
+    G --> H["中断<br/>APPROVE_OUTREACH"]
+    H -- HUMAN_REJECTED --> X
+    H -- 批准 --> I["dispatch_and_schedule<br/>健康域名 + ESP 投递"]
+    I --> J["SleepUntil<br/>跟进定时器"]
+    J --> K{"已回复或退订？"}
+    K -- 是 --> X
+    K -- 否 --> L["完成"]
+```
+
+### RFQ 研判
+
+```mermaid
+flowchart TD
+    A["RFQ<br/>文本 / PDF / 扫描图纸"] --> B["parse_rfq<br/>文档检查"]
+    B --> C{"输入类型"}
+    C -- 文本 / PDF --> D["规则解析器"]
+    C -- 扫描图纸 --> E["VLM 抽取器<br/>no-op 兜底"]
+    D --> F["结构化拆解<br/>+ 缺失信息提示"]
+    E --> F
+    F --> G["中断<br/>CONFIRM_QUOTATION_TERMS"]
+    G -- HUMAN_REJECTED --> X["取消"]
+    G -- 单价 / 付款 / 交期 --> H["finalize_quotation<br/>人工确认后的回复"]
+    H --> I["完成"]
+```
 
 ## 快速开始
 

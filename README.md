@@ -49,7 +49,87 @@ restarts. This project treats those as kernel problems rather than prompt proble
 - FastAPI control plane with admin API-key auth and HMAC-signed ESP webhooks.
 - Offline golden eval harness and 22 unit/integration tests.
 
+## Tech stack
+
+| Layer | Choice |
+| :--- | :--- |
+| Language / runtime | Python 3.12+, `asyncio` |
+| HTTP control plane | FastAPI + Uvicorn |
+| Data models | Pydantic v2 |
+| Default storage | SQLite via `sqlite3` — zero-config and fully offline |
+| Production storage | PostgreSQL 16 + `pgvector` schema and async adapter (not yet wired into the API runtime) |
+| HTTP / scraping | `httpx`, BeautifulSoup4 |
+| Documents | `pypdf`, `python-docx`, `pypdfium2`; Pillow for test fixtures |
+| LLM / VLM | Any OpenAI-compatible chat or vision endpoint |
+| Outreach providers | Instantly, Smartlead, MillionVerifier (`noop` by default) |
+| Delivery | Docker (non-root image) and Docker Compose |
+| Quality | `unittest`, GitHub Actions, CodeQL, Dependabot |
+
 ## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Clients["Clients"]
+        CLI["CLI<br/>app.cli"]
+        HTTP["HTTP clients"]
+        ESPWH["ESP webhooks"]
+    end
+
+    subgraph ControlPlane["Control plane"]
+        API["FastAPI routes<br/>admin API key + HMAC"]
+        SCHED["Scheduler tick<br/>timer sweep"]
+    end
+
+    subgraph Kernel["Kernel · app/kernel"]
+        WF["Durable workflow engine<br/>checkpoints · interrupts · timers"]
+        WFALL["Waterfall engine<br/>cost-ordered enrichment"]
+        ASSERT["Assertion kernel<br/>hard facts · compliance"]
+        AGENT["Agent runtime<br/>tools · self-repair"]
+        ONTO["Ontology + memory<br/>HARD_FACT · EPISODIC · PROCEDURAL"]
+        STORE["KernelStore<br/>SQLite by default"]
+    end
+
+    subgraph TrackA["Track A · app/track_a"]
+        SDR["Account acquisition"]
+        RFQ["RFQ triage"]
+        REACT["Reactivation"]
+    end
+
+    subgraph Providers["External providers · noop by default"]
+        LLM["OpenAI-compatible<br/>LLM / VLM"]
+        VERIFY["Email verifier<br/>MillionVerifier"]
+        SEND["ESP<br/>Instantly / Smartlead"]
+        WEB["Websites · DNS · customs data"]
+    end
+
+    CLI --> WF
+    CLI --> ONTO
+    HTTP --> API
+    ESPWH --> API
+    API --> WF
+    API --> ONTO
+    SCHED --> WF
+
+    WF --> SDR
+    WF --> RFQ
+    WF --> REACT
+    SDR --> WFALL
+    SDR --> AGENT
+    SDR --> ASSERT
+    RFQ --> AGENT
+    REACT --> SEND
+
+    WFALL --> ONTO
+    ASSERT --> ONTO
+    AGENT --> ONTO
+    ONTO --> STORE
+
+    SDR --> WEB
+    SDR --> VERIFY
+    SDR --> SEND
+    AGENT --> LLM
+    RFQ --> LLM
+```
 
 ```text
 app/
@@ -62,7 +142,48 @@ app/
   cli.py       command-line runner
 ```
 
-See [docs/architecture.md](docs/architecture.md) for the module-by-module design.
+See [docs/architecture.md](docs/architecture.md) for the module-by-module design, data model
+and detailed flowcharts.
+
+## Core workflows
+
+### Account acquisition
+
+```mermaid
+flowchart TD
+    A["Start<br/>company domain + factory KB"] --> B["enrich_kp<br/>customs signals + entity upsert"]
+    B --> C["Cost-ordered waterfall<br/>cache → DNS/MX → crawl → pattern → manual form"]
+    C --> D{"Verified KP email?"}
+    D -- no --> E["Interrupt<br/>PROVIDE_KP_EMAIL_OR_MANUAL_FORM"]
+    E -- human email --> F
+    E -- HUMAN_REJECTED --> X["Cancel"]
+    D -- yes --> F["draft_outreach<br/>SDR agent + assertion self-repair"]
+    F --> G["assert_and_gate<br/>hard facts · footer · rate lock · pool isolation"]
+    G -- violation --> X
+    G --> H["Interrupt<br/>APPROVE_OUTREACH"]
+    H -- HUMAN_REJECTED --> X
+    H -- approved --> I["dispatch_and_schedule<br/>healthy domain + ESP"]
+    I --> J["SleepUntil<br/>follow-up timer"]
+    J --> K{"Reply or unsubscribe?"}
+    K -- yes --> X
+    K -- no --> L["Complete"]
+```
+
+### RFQ triage
+
+```mermaid
+flowchart TD
+    A["RFQ<br/>text / PDF / scanned drawing"] --> B["parse_rfq<br/>document inspection"]
+    B --> C{"Input type"}
+    C -- text / PDF --> D["Rule-based parser"]
+    C -- scanned drawing --> E["VLM extractor<br/>no-op fallback"]
+    D --> F["Structured breakdown<br/>+ missing-info warnings"]
+    E --> F
+    F --> G["Interrupt<br/>CONFIRM_QUOTATION_TERMS"]
+    G -- HUMAN_REJECTED --> X["Cancel"]
+    G -- price / payment / lead time --> H["finalize_quotation<br/>human-verified reply"]
+    H --> I["Complete"]
+```
 
 ## Quick start
 

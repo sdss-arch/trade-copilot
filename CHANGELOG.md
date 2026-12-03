@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sample fixtures and tests now use reserved `.example` domains instead of
   real-looking company domains. No behavioural change.
 
+### Documentation
+
+- Added a technology stack table, system architecture diagram, request lifecycle,
+  ER diagram, workflow state machine, account-acquisition and RFQ-triage flowcharts,
+  waterfall flow and deployment topology.
+- Added matching architecture and workflow diagrams to both READMEs.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added
