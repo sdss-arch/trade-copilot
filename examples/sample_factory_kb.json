@@ -1,0 +1,19 @@
+{
+  "factory_name": "Ningbo Precision Fasteners Co.",
+  "sender_name": "Leo",
+  "sender_title": "Technical Export Lead",
+  "product_lines": ["SUS304/316L hex flange bolts", "CNC hydraulic fittings"],
+  "materials": ["SUS304", "316L", "4140 alloy steel"],
+  "standards": ["DIN 933", "ASTM A193", "ISO 898-1"],
+  "certifications": ["ISO 9001", "IATF 16949"],
+  "moq": "500 pcs",
+  "standard_lead_time_days": 30,
+  "case_studies": [
+    {
+      "region": "North American",
+      "industry": "heavy hydraulic equipment",
+      "improvement_summary": "720h salt-spray corrosion resistance at 12% lower landed cost"
+    }
+  ],
+  "sample_offer": "tolerance comparison sheet & 2 free functional samples"
+}

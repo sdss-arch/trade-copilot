@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "us_hydraulic_single_supplier",
+    "factory": {
+      "factory_name": "Ningbo Precision Fasteners Co.",
+      "materials": ["SUS304", "316L"],
+      "standards": ["DIN 933", "ASTM A193"],
+      "certifications": ["ISO 9001"],
+      "standard_lead_time_days": 30
+    },
+    "buyer": {
+      "company_domain": "texashydraulics.com",
+      "company_name": "Texas Hydraulics",
+      "kp_email": "j.miller@texashydraulics.com",
+      "product_signals": ["hydraulic", "valve", "stainless"],
+      "signals": ["SINGLE_SUPPLIER_RISK"],
+      "inferred_country": "US",
+      "jurisdiction": "US_CANSPAM",
+      "jurisdiction_conf": 0.9
+    }
+  },
+  {
+    "case_id": "eu_gdpr_machinery_buyer",
+    "factory": {
+      "factory_name": "Ningbo Precision Fasteners Co.",
+      "materials": ["4140 alloy steel"],
+      "standards": ["DIN 933"],
+      "certifications": ["IATF 16949"],
+      "standard_lead_time_days": 30
+    },
+    "buyer": {
+      "company_domain": "bavaria-machinery.de",
+      "company_name": "Bavaria Machinery GmbH",
+      "kp_email": "k.weber@bavaria-machinery.de",
+      "product_signals": ["cnc", "agricultural"],
+      "hiring_signals": ["https://bavaria-machinery.de/careers"],
+      "inferred_country": "EU",
+      "jurisdiction": "EU_UK_GDPR",
+      "jurisdiction_conf": 0.85
+    }
+  },
+  {
+    "case_id": "proofpoint_strict_gateway_buyer",
+    "factory": {
+      "factory_name": "Ningbo Precision Fasteners Co.",
+      "materials": ["SUS304"],
+      "standards": ["ASTM A193"],
+      "certifications": ["ISO 9001"],
+      "standard_lead_time_days": 25
+    },
+    "buyer": {
+      "company_domain": "midwestoem.com",
+      "company_name": "Midwest OEM Corp",
+      "kp_email": "s.jenkins@midwestoem.com",
+      "product_signals": ["oem", "stamping"],
+      "mail_gateway": "proofpoint",
+      "inferred_country": "US",
+      "jurisdiction": "US_CANSPAM",
+      "jurisdiction_conf": 0.9
+    }
+  }
+]
