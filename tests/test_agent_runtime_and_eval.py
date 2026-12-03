@@ -48,9 +48,9 @@ class _ScriptedAgentDriver(LlmChatDriver):
         return LlmMessageResponse(
             content=json.dumps(
                 {
-                    "subject": "DIN 933 backup spec sheet — Texas Hydraulics",
+                    "subject": "DIN 933 backup spec sheet — Acme Hydraulics",
                     "body": (
-                        "Hi Texas Hydraulics team,\n\n"
+                        "Hi Acme Hydraulics team,\n\n"
                         "Noticed your focus on hydraulic valves. With single-supplier exposure rising, "
                         "we hold DIN 933 tolerances in SUS304 with ISO 9001 quality control.\n\n"
                         "Open to reviewing a tolerance comparison sheet?"
@@ -71,20 +71,20 @@ class TestAgentRuntimeAndEval(unittest.IsolatedAsyncioTestCase):
             certifications=["ISO 9001"],
         )
         factory_ent = register_factory_dna(ont, kb)
-        acc = ont.upsert_entity("account", "texashydraulics.com")
+        acc = ont.upsert_entity("account", "acme-hydraulics.example")
         ont.record_signal(acc.id, "SINGLE_SUPPLIER_RISK", {"share": 0.9}, signal_strength=0.9)
 
         buyer = BuyerCompanyProfile(
-            company_domain="texashydraulics.com",
-            company_name="Texas Hydraulics",
-            website_url="https://texashydraulics.com",
+            company_domain="acme-hydraulics.example",
+            company_name="Acme Hydraulics",
+            website_url="https://acme-hydraulics.example",
             product_signals=["hydraulic", "valve"],
             contacts=[
                 BuyerContactCandidate(
-                    email="j.miller@texashydraulics.com",
+                    email="j.miller@acme-hydraulics.example",
                     email_category="corporate_biz",
                     smtp_status="VALID",
-                    source_url="https://texashydraulics.com/contact",
+                    source_url="https://acme-hydraulics.example/contact",
                     outreach_allowed=True,
                     outreach_reason="Allowed",
                 )

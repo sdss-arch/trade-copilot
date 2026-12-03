@@ -86,7 +86,7 @@ class TestPhaseR4Production(unittest.IsolatedAsyncioTestCase):
             dh.record_send("warmup-outreach.com")
 
         # Seed buyer account with an active sleeping workflow
-        acc = ont.upsert_entity("account", "texasvalve.com", display_name="Texas Valve")
+        acc = ont.upsert_entity("account", "acme-valve.example", display_name="Acme Valve")
         from app.kernel.workflow import Complete, WorkflowDefinition
 
         async def sleep_node(state: dict):
@@ -110,7 +110,7 @@ class TestPhaseR4Production(unittest.IsolatedAsyncioTestCase):
                 provider="instantly",
                 event_id="evt-999",
                 event_type="SPAM_COMPLAINT",
-                recipient_email="buyer@texasvalve.com",
+                recipient_email="buyer@acme-valve.example",
                 sending_domain="warmup-outreach.com",
                 campaign_id="camp-123",
             )
@@ -120,7 +120,7 @@ class TestPhaseR4Production(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(res["circuit_tripped"])
         self.assertEqual(esp.paused_campaigns, ["camp-123"])
         self.assertEqual(dh.get_domain("warmup-outreach.com")["status"], "TRIPPED")
-        self.assertTrue(ont.is_suppressed(hash_email("buyer@texasvalve.com")))
+        self.assertTrue(ont.is_suppressed(hash_email("buyer@acme-valve.example")))
         self.assertEqual(eng.get_run(run.run_id).status, "CANCELLED")  # type: ignore[union-attr]
 
         # Duplicate webhook event_id must be idempotently ignored
@@ -129,7 +129,7 @@ class TestPhaseR4Production(unittest.IsolatedAsyncioTestCase):
                 provider="instantly",
                 event_id="evt-999",
                 event_type="SPAM_COMPLAINT",
-                recipient_email="buyer@texasvalve.com",
+                recipient_email="buyer@acme-valve.example",
                 sending_domain="warmup-outreach.com",
                 campaign_id="camp-123",
             )

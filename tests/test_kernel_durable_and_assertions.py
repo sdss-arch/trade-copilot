@@ -57,7 +57,7 @@ class TestKernelDurableAndAssertions(unittest.IsolatedAsyncioTestCase):
             # Session 1: Start workflow -> pauses at WAITING_HUMAN
             store1 = KernelStore(db_path)
             ont1 = OntologyService(store1)
-            acc = ont1.upsert_entity("account", "acme-ind.com", display_name="Acme Ind")
+            acc = ont1.upsert_entity("account", "acme-ind.example", display_name="Acme Ind")
             eng1 = DurableWorkflowEngine(store1)
             register_sample(eng1)
 

@@ -54,24 +54,24 @@ class TestB2BTrackAWorkflows(unittest.IsolatedAsyncioTestCase):
         TradeSignalAnalyzer(ont).ingest_shipments(
             [
                 ShipmentRecord(
-                    importer_domain="texashydraulics.com",
-                    importer_name="Texas Hydraulics",
+                    importer_domain="acme-hydraulics.example",
+                    importer_name="Acme Hydraulics",
                     supplier_name="Single Factory",
                     hs_code="731815",
                     shipment_date=ref - timedelta(days=120),
                     quantity=10,
                 ),
                 ShipmentRecord(
-                    importer_domain="texashydraulics.com",
-                    importer_name="Texas Hydraulics",
+                    importer_domain="acme-hydraulics.example",
+                    importer_name="Acme Hydraulics",
                     supplier_name="Single Factory",
                     hs_code="731815",
                     shipment_date=ref - timedelta(days=110),
                     quantity=10,
                 ),
                 ShipmentRecord(
-                    importer_domain="texashydraulics.com",
-                    importer_name="Texas Hydraulics",
+                    importer_domain="acme-hydraulics.example",
+                    importer_name="Acme Hydraulics",
                     supplier_name="Single Factory",
                     hs_code="731815",
                     shipment_date=ref - timedelta(days=10),
@@ -83,12 +83,12 @@ class TestB2BTrackAWorkflows(unittest.IsolatedAsyncioTestCase):
 
         def handler(request: httpx.Request) -> httpx.Response:
             url = str(request.url)
-            if url == "https://texashydraulics.com":
+            if url == "https://acme-hydraulics.example":
                 return httpx.Response(
                     200,
                     text="""
                     <html>
-                      <head><title>Texas Hydraulics | Industrial Valves</title></head>
+                      <head><title>Acme Hydraulics | Industrial Valves</title></head>
                       <body>
                         <p>Houston, Texas distributor of hydraulic valve & CNC fasteners.</p>
                         <a href="/contact">Contact</a>
@@ -96,10 +96,10 @@ class TestB2BTrackAWorkflows(unittest.IsolatedAsyncioTestCase):
                     </html>
                     """,
                 )
-            if url == "https://texashydraulics.com/contact":
+            if url == "https://acme-hydraulics.example/contact":
                 return httpx.Response(
                     200,
-                    text='<html><body><a href="mailto:j.miller@texashydraulics.com">Purchasing</a></body></html>',
+                    text='<html><body><a href="mailto:j.miller@acme-hydraulics.example">Purchasing</a></body></html>',
                 )
             return httpx.Response(404)
 
@@ -120,8 +120,8 @@ class TestB2BTrackAWorkflows(unittest.IsolatedAsyncioTestCase):
                 "b2b_account_acquisition",
                 subject_entity_id=None,
                 initial_state={
-                    "company_domain": "texashydraulics.com",
-                    "website_url": "https://texashydraulics.com",
+                    "company_domain": "acme-hydraulics.example",
+                    "website_url": "https://acme-hydraulics.example",
                     "factory_entity_id": factory_ent.id,
                     "followup_days": 7,
                 },

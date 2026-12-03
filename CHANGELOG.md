@@ -7,10 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
+## [0.2.1] - 2026-12-03
 
-- Apache-2.0 license, contribution guide, security policy and changelog.
-- GitHub Actions CI, Dependabot and issue/PR templates.
+### Changed
+
+- Sample fixtures and tests now use reserved `.example` domains instead of
+  real-looking company domains. No behavioural change.
 
 ## [0.2.0] - 2026-12-02
 
@@ -28,3 +30,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   parsing (text, PDF and scanned drawings) and nurture/reactivation.
 - FastAPI control plane with HMAC webhook authentication and `X-API-Key` admin guard.
 - Offline golden evaluation harness and 22 unit/integration tests.
+- Apache-2.0 license, contribution guide, security policy and changelog.
+- GitHub Actions CI, CodeQL, Dependabot and issue/PR templates.

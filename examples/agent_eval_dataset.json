@@ -9,9 +9,9 @@
       "standard_lead_time_days": 30
     },
     "buyer": {
-      "company_domain": "texashydraulics.com",
-      "company_name": "Texas Hydraulics",
-      "kp_email": "j.miller@texashydraulics.com",
+      "company_domain": "acme-hydraulics.example",
+      "company_name": "Acme Hydraulics",
+      "kp_email": "j.miller@acme-hydraulics.example",
       "product_signals": ["hydraulic", "valve", "stainless"],
       "signals": ["SINGLE_SUPPLIER_RISK"],
       "inferred_country": "US",
@@ -29,11 +29,11 @@
       "standard_lead_time_days": 30
     },
     "buyer": {
-      "company_domain": "bavaria-machinery.de",
+      "company_domain": "bavaria-machinery.example",
       "company_name": "Bavaria Machinery GmbH",
-      "kp_email": "k.weber@bavaria-machinery.de",
+      "kp_email": "k.weber@bavaria-machinery.example",
       "product_signals": ["cnc", "agricultural"],
-      "hiring_signals": ["https://bavaria-machinery.de/careers"],
+      "hiring_signals": ["https://bavaria-machinery.example/careers"],
       "inferred_country": "EU",
       "jurisdiction": "EU_UK_GDPR",
       "jurisdiction_conf": 0.85
@@ -49,9 +49,9 @@
       "standard_lead_time_days": 25
     },
     "buyer": {
-      "company_domain": "midwestoem.com",
+      "company_domain": "midwest-oem.example",
       "company_name": "Midwest OEM Corp",
-      "kp_email": "s.jenkins@midwestoem.com",
+      "kp_email": "s.jenkins@midwest-oem.example",
       "product_signals": ["oem", "stamping"],
       "mail_gateway": "proofpoint",
       "inferred_country": "US",

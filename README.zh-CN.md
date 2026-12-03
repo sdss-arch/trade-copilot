@@ -108,7 +108,7 @@ docker compose up --build
 python -m app.cli ingest-shipments examples/sample_shipments.csv
 
 # 启动客户开发工作流
-python -m app.cli run-account acme-industrial.com \
+python -m app.cli run-account acme-industrial.example \
   --factory-json examples/sample_factory_kb.json
 
 # 查看运行状态与检查点

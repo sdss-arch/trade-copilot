@@ -116,7 +116,7 @@ runtime.
 python -m app.cli ingest-shipments examples/sample_shipments.csv
 
 # Start an account-acquisition workflow
-python -m app.cli run-account acme-industrial.com \
+python -m app.cli run-account acme-industrial.example \
   --factory-json examples/sample_factory_kb.json
 
 # Inspect a run and its checkpoints

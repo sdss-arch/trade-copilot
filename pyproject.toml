@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trade-copilot-kernel"
-version = "0.2.0"
+version = "0.2.1"
 description = "Event-sourced, durable-workflow AI SDR & RFQ engineering kernel for B2B industrial foreign trade (Track A)."
 readme = "README.md"
 requires-python = ">=3.12"

@@ -23,13 +23,13 @@ class TestLinkAndEmail(unittest.TestCase):
         self.assertFalse(is_safe_public_url("http://192.168.1.10/router"))
         self.assertFalse(is_safe_public_url("http://169.254.169.254/latest/meta-data"))
         self.assertFalse(is_safe_public_url("file:///etc/passwd"))
-        self.assertTrue(is_safe_public_url("https://texashydraulics.com"))
+        self.assertTrue(is_safe_public_url("https://acme-hydraulics.example"))
 
     def test_parse_ssr_next_data_mailto_and_obfuscated_emails(self) -> None:
         next_payload = {
             "props": {
                 "pageProps": {
-                    "contacts": [{"role": "Purchasing", "email": "j.miller@acme-ind.com"}]
+                    "contacts": [{"role": "Purchasing", "email": "j.miller@acme-ind.example"}]
                 }
             }
         }
@@ -37,18 +37,18 @@ class TestLinkAndEmail(unittest.TestCase):
         <html>
           <body>
             <script id="__NEXT_DATA__" type="application/json">{json.dumps(next_payload)}</script>
-            <a href="mailto:s.lee@acme-ind.com">Sales</a>
+            <a href="mailto:s.lee@acme-ind.example">Sales</a>
             <p>Backup: procurement [at] acme-ind [dot] com</p>
             <a href="/contact">Contact Purchasing</a>
           </body>
         </html>
         """
-        res = parse_html_for_contacts(html, "https://acme-ind.com", source_platform="buyer_website")
+        res = parse_html_for_contacts(html, "https://acme-ind.example", source_platform="buyer_website")
         emails = [e.email for e in res.emails]
-        self.assertIn("j.miller@acme-ind.com", emails)
-        self.assertIn("s.lee@acme-ind.com", emails)
-        self.assertIn("procurement@acme-ind.com", emails)
-        self.assertIn("https://acme-ind.com/contact", res.follow_up_urls)
+        self.assertIn("j.miller@acme-ind.example", emails)
+        self.assertIn("s.lee@acme-ind.example", emails)
+        self.assertIn("procurement@acme-ind.example", emails)
+        self.assertIn("https://acme-ind.example/contact", res.follow_up_urls)
 
     def test_captcha_page_raises_manual_review_without_bypass(self) -> None:
         html = "<html><body><div class='cf-turnstile'>Verify you are human</div></body></html>"
@@ -56,15 +56,15 @@ class TestLinkAndEmail(unittest.TestCase):
             parse_html_for_contacts(html, "https://blocked-buyer.com")
 
     def test_email_classifier_and_outreach_policy(self) -> None:
-        self.assertEqual(classify_email("j.miller@acme-ind.com"), "corporate_biz")
+        self.assertEqual(classify_email("j.miller@acme-ind.example"), "corporate_biz")
         self.assertEqual(
             classify_email("buyer.shop@gmail.com", is_public_website=True), "public_webmail"
         )
-        self.assertEqual(classify_email("info@acme-ind.com"), "role_based")
+        self.assertEqual(classify_email("info@acme-ind.example"), "role_based")
         self.assertEqual(
             classify_email("personal@yahoo.com", is_public_website=False), "private_unsolicited"
         )
-        self.assertEqual(hash_email(" J.Miller@Acme-Ind.com "), hash_email("j.miller@acme-ind.com"))
+        self.assertEqual(hash_email(" J.Miller@Acme-Ind.com "), hash_email("j.miller@acme-ind.example"))
 
         ok_us, _ = evaluate_outreach_policy("corporate_biz", "US_CANSPAM", 0.85, "VALID")
         self.assertTrue(ok_us)

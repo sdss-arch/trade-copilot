@@ -63,11 +63,11 @@ class TestWaterfallAndTradeSignals(unittest.IsolatedAsyncioTestCase):
     async def test_waterfall_pattern_inference_and_second_run_cache_shortcircuit(self) -> None:
         store = KernelStore(":memory:")
         ont = OntologyService(store)
-        acc = ont.upsert_entity("account", "acmemfg.com", display_name="Acme Mfg")
+        acc = ont.upsert_entity("account", "acmemfg.example", display_name="Acme Mfg")
 
         def handler(request: httpx.Request) -> httpx.Response:
             url = str(request.url)
-            if url == "https://acmemfg.com":
+            if url == "https://acmemfg.example":
                 return httpx.Response(
                     200,
                     text="""
@@ -80,14 +80,14 @@ class TestWaterfallAndTradeSignals(unittest.IsolatedAsyncioTestCase):
                     </html>
                     """,
                 )
-            if url == "https://acmemfg.com/contact":
+            if url == "https://acmemfg.example/contact":
                 # Only info@ and an unrelated sales employee m.davis@ exist publicly
                 return httpx.Response(
                     200,
                     text="""
                     <html><body>
-                      <a href="mailto:info@acmemfg.com">General</a>
-                      <p>Sales inquiries: m.davis@acmemfg.com</p>
+                      <a href="mailto:info@acmemfg.example">General</a>
+                      <p>Sales inquiries: m.davis@acmemfg.example</p>
                     </body></html>
                     """,
                 )
@@ -103,11 +103,11 @@ class TestWaterfallAndTradeSignals(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(classify_mail_gateway(["mxa-001.gslb.pphosted.com"]), "proofpoint")
         self.assertEqual(
-            DomainEmailPermutator.generate_candidates("Sarah Jenkins", "acmemfg.com", "{f}.{last}")[0],
-            "s.jenkins@acmemfg.com",
+            DomainEmailPermutator.generate_candidates("Sarah Jenkins", "acmemfg.example", "{f}.{last}")[0],
+            "s.jenkins@acmemfg.example",
         )
 
-        verifier = _SelectiveVerifier({"s.jenkins@acmemfg.com"})
+        verifier = _SelectiveVerifier({"s.jenkins@acmemfg.example"})
         engine = WaterfallEngine(
             steps=[
                 CacheFactStep(ont),
@@ -125,21 +125,21 @@ class TestWaterfallAndTradeSignals(unittest.IsolatedAsyncioTestCase):
             trace1 = await engine.run(
                 WaterfallContext(
                     entity_id=acc.id,
-                    domain="acmemfg.com",
-                    website_url="https://acmemfg.com",
+                    domain="acmemfg.example",
+                    website_url="https://acmemfg.example",
                     target_person_name="Sarah Jenkins",
                 )
             )
             self.assertTrue(trace1.short_circuited)
             self.assertEqual(trace1.winning_step, "domain_pattern_permutator")
-            self.assertEqual(trace1.verified_value["email"], "s.jenkins@acmemfg.com")
+            self.assertEqual(trace1.verified_value["email"], "s.jenkins@acmemfg.example")
 
             # Run 2: Must short-circuit at CacheFactStep with 0.0 cost!
             trace2 = await engine.run(
                 WaterfallContext(
                     entity_id=acc.id,
-                    domain="acmemfg.com",
-                    website_url="https://acmemfg.com",
+                    domain="acmemfg.example",
+                    website_url="https://acmemfg.example",
                     target_person_name="Sarah Jenkins",
                 )
             )
@@ -158,24 +158,24 @@ class TestWaterfallAndTradeSignals(unittest.IsolatedAsyncioTestCase):
         records = [
             # 4 prior shipments (120 days ago) from same single supplier
             ShipmentRecord(
-                importer_domain="texashydraulics.com",
-                importer_name="Texas Hydraulics Inc",
+                importer_domain="acme-hydraulics.example",
+                importer_name="Acme Hydraulics Inc",
                 supplier_name="Old Factory A",
                 hs_code="731815",
                 shipment_date=ref - timedelta(days=150),
                 quantity=10.0,
             ),
             ShipmentRecord(
-                importer_domain="texashydraulics.com",
-                importer_name="Texas Hydraulics Inc",
+                importer_domain="acme-hydraulics.example",
+                importer_name="Acme Hydraulics Inc",
                 supplier_name="Old Factory A",
                 hs_code="731815",
                 shipment_date=ref - timedelta(days=130),
                 quantity=10.0,
             ),
             ShipmentRecord(
-                importer_domain="texashydraulics.com",
-                importer_name="Texas Hydraulics Inc",
+                importer_domain="acme-hydraulics.example",
+                importer_name="Acme Hydraulics Inc",
                 supplier_name="Old Factory A",
                 hs_code="731815",
                 shipment_date=ref - timedelta(days=110),
@@ -183,8 +183,8 @@ class TestWaterfallAndTradeSignals(unittest.IsolatedAsyncioTestCase):
             ),
             # Recent 90 days dropped sharply to quantity 2.0
             ShipmentRecord(
-                importer_domain="texashydraulics.com",
-                importer_name="Texas Hydraulics Inc",
+                importer_domain="acme-hydraulics.example",
+                importer_name="Acme Hydraulics Inc",
                 supplier_name="Old Factory A",
                 hs_code="731815",
                 shipment_date=ref - timedelta(days=20),

@@ -1,5 +1,5 @@
 importer_domain,importer_name,supplier_name,hs_code,shipment_date,quantity
-texashydraulics.com,Texas Hydraulics Inc,Legacy Bolt Factory,731815,2026-06-15T00:00:00+00:00,12
-texashydraulics.com,Texas Hydraulics Inc,Legacy Bolt Factory,731815,2026-07-10T00:00:00+00:00,10
-texashydraulics.com,Texas Hydraulics Inc,Legacy Bolt Factory,731815,2026-08-05T00:00:00+00:00,11
-texashydraulics.com,Texas Hydraulics Inc,Legacy Bolt Factory,731815,2026-11-01T00:00:00+00:00,2
+acme-hydraulics.example,Acme Hydraulics Inc,Legacy Bolt Factory,731815,2026-06-15T00:00:00+00:00,12
+acme-hydraulics.example,Acme Hydraulics Inc,Legacy Bolt Factory,731815,2026-07-10T00:00:00+00:00,10
+acme-hydraulics.example,Acme Hydraulics Inc,Legacy Bolt Factory,731815,2026-08-05T00:00:00+00:00,11
+acme-hydraulics.example,Acme Hydraulics Inc,Legacy Bolt Factory,731815,2026-11-01T00:00:00+00:00,2
