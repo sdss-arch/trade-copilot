@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1130" viewBox="0 0 1600 1130" role="img" aria-labelledby="title desc">
+<title id="title">业务架构图 · Trade Copilot</title>
+<desc id="desc">Trade Copilot 当前实现的中文架构图。可编辑源文件与说明见同目录 README。</desc>
+<defs><marker id="arrow5092D5" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 4L0 8Z" fill="#5092D5"/></marker><marker id="arrowB9843D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 4L0 8Z" fill="#B9843D"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1130" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<text x="148" y="55.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="34" font-weight="700" fill="#19334F" text-anchor="start" dominant-baseline="central">业务架构图</text>
+<text x="148" y="94.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#536B83" text-anchor="start" dominant-baseline="central">TRADE COPILOT   /   业务角色 × 三类工作流 × 共享业务支撑</text>
+<rect x="1400" y="37" width="144" height="38" rx="7" fill="#EAF7F0" stroke="#A6C9B3" stroke-width="2"/>
+<text x="1472" y="56.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#2B6950" text-anchor="middle" dominant-baseline="central">当前实现</text>
+<polyline points="148,120 1544,120" fill="none" stroke="#8CAFD5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="126,156 116,156 116,252 126,252" fill="none" stroke="#7892AE" stroke-width="2" stroke-linejoin="round"/>
+<text x="74" y="187.72" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">角</text>
+<text x="74" y="220.28" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">色</text>
+<rect x="148" y="154" width="1396" height="100" rx="0" fill="#F3F7FD" stroke="#8CAFD5" stroke-width="2"/>
+<text x="166" y="178.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#19334F" text-anchor="start" dominant-baseline="central">业务参与者 · 通过 CLI / API 协作</text>
+<rect x="168" y="202" width="416" height="34" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="376.0" y="219.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">外贸业务人员 · 客户调研与跟进</text>
+<rect x="638" y="202" width="416" height="34" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="846.0" y="219.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">车间技术人员 · 图纸与工艺复核</text>
+<rect x="1108" y="202" width="416" height="34" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="1316.0" y="219.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">工厂负责人 · 知识维护与商务确认</text>
+<polyline points="126,294 116,294 116,858 126,858" fill="none" stroke="#7892AE" stroke-width="2" stroke-linejoin="round"/>
+<text x="74" y="527.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">业</text>
+<text x="74" y="559.72" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">务</text>
+<text x="74" y="592.28" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">能</text>
+<text x="74" y="624.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">力</text>
+<rect x="148" y="292" width="448" height="568" rx="0" fill="#F3F7FD" stroke="#8CAFD5" stroke-width="2"/>
+<rect x="168" y="312" width="408" height="46" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="372.0" y="335.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#19334F" text-anchor="middle" dominant-baseline="central">01  客户开发</text>
+<rect x="178" y="390" width="388" height="76" rx="8" fill="#EEF2F6" stroke="#8CAFD5" stroke-width="2"/>
+<text x="372.0" y="414.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">公司域名与采购信号</text>
+<text x="372.0" y="441.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">网站 / DNS / 出货 CSV</text>
+<polyline points="372,466 372,496" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="178" y="502" width="388" height="76" rx="8" fill="#EAF7F0" stroke="#8CAFD5" stroke-width="2"/>
+<text x="372.0" y="526.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">联系人补全与开发信</text>
+<text x="372.0" y="553.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">缓存 → 探测 → 抓取 → 验证</text>
+<polyline points="372,578 372,608" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="178" y="614" width="388" height="76" rx="8" fill="#FFF0DD" stroke="#D4B181" stroke-width="2"/>
+<text x="372.0" y="638.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">人工补录与审核</text>
+<text x="372.0" y="665.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">联系人补充 · 开发信批准</text>
+<polyline points="372,690 372,720" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="178" y="726" width="388" height="76" rx="8" fill="#F1EDF9" stroke="#8CAFD5" stroke-width="2"/>
+<text x="372.0" y="750.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">客户触达与跟进</text>
+<text x="372.0" y="777.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">ESP 投递 · 到期跟进检查</text>
+<text x="372" y="832.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#536B83" text-anchor="middle" dominant-baseline="central">开发信与联系结果</text>
+<rect x="622" y="292" width="448" height="568" rx="0" fill="#F3F7FD" stroke="#8CAFD5" stroke-width="2"/>
+<rect x="642" y="312" width="408" height="46" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="846.0" y="335.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#19334F" text-anchor="middle" dominant-baseline="central">02  RFQ 研判</text>
+<rect x="652" y="390" width="388" height="76" rx="8" fill="#EEF2F6" stroke="#8CAFD5" stroke-width="2"/>
+<text x="846.0" y="414.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">询价需求与资料</text>
+<text x="846.0" y="441.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">文本 / PDF / 工程图纸</text>
+<polyline points="846,466 846,496" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="652" y="502" width="388" height="76" rx="8" fill="#EAF7F0" stroke="#8CAFD5" stroke-width="2"/>
+<text x="846.0" y="526.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">需求解析与信息补全</text>
+<text x="846.0" y="553.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">结构化拆解 · 缺失信息提示</text>
+<polyline points="846,578 846,608" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="652" y="614" width="388" height="76" rx="8" fill="#FFF0DD" stroke="#D4B181" stroke-width="2"/>
+<text x="846.0" y="638.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">人工复核与商务确认</text>
+<text x="846.0" y="665.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">图纸核对 · 单价 / 付款 / 交期</text>
+<polyline points="846,690 846,720" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="652" y="726" width="388" height="76" rx="8" fill="#F1EDF9" stroke="#8CAFD5" stroke-width="2"/>
+<text x="846.0" y="750.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">报价回复草稿</text>
+<text x="846.0" y="777.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">需求摘要 + 人工确认的商务条件</text>
+<text x="846" y="832.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#536B83" text-anchor="middle" dominant-baseline="central">需求与报价内容</text>
+<rect x="1096" y="292" width="448" height="568" rx="0" fill="#F3F7FD" stroke="#8CAFD5" stroke-width="2"/>
+<rect x="1116" y="312" width="408" height="46" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="1320.0" y="335.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#19334F" text-anchor="middle" dominant-baseline="central">03  客户再激活</text>
+<rect x="1126" y="390" width="388" height="76" rx="8" fill="#EEF2F6" stroke="#8CAFD5" stroke-width="2"/>
+<text x="1320.0" y="414.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">工厂事件</text>
+<text x="1320.0" y="441.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">原料价 / 认证 / 产能 / 运费</text>
+<polyline points="1320,466 1320,496" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="1126" y="502" width="388" height="76" rx="8" fill="#EAF7F0" stroke="#8CAFD5" stroke-width="2"/>
+<text x="1320.0" y="526.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">匹配沉睡客户</text>
+<text x="1320.0" y="553.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">资格筛选 · 事实约束 · 草稿</text>
+<polyline points="1320,578 1320,608" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="1126" y="614" width="388" height="76" rx="8" fill="#FFF0DD" stroke="#D4B181" stroke-width="2"/>
+<text x="1320.0" y="638.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">人工批准再次触达</text>
+<text x="1320.0" y="665.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">APPROVE_REACTIVATION</text>
+<polyline points="1320,690 1320,720" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="1126" y="726" width="388" height="76" rx="8" fill="#F1EDF9" stroke="#8CAFD5" stroke-width="2"/>
+<text x="1320.0" y="750.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">再激活触达记录</text>
+<text x="1320.0" y="777.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">复用投递与跟进节点</text>
+<text x="1320" y="832.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#536B83" text-anchor="middle" dominant-baseline="central">再触达与信号结果</text>
+<polyline points="826,860 826,896" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="866,902 866,866" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="126,904 116,904 116,1020 126,1020" fill="none" stroke="#7892AE" stroke-width="2" stroke-linejoin="round"/>
+<text x="74" y="945.72" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">支</text>
+<text x="74" y="978.28" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">撑</text>
+<rect x="148" y="902" width="1396" height="120" rx="0" fill="#EAF7F0" stroke="#8CAFD5" stroke-width="2"/>
+<text x="166" y="926.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#19334F" text-anchor="start" dominant-baseline="central">共享业务支撑</text>
+<rect x="168" y="950" width="416" height="56" rx="8" fill="#BDE6D7" stroke="#91B5DB" stroke-width="2"/>
+<text x="376.0" y="965.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">工厂知识资产</text>
+<text x="376.0" y="990.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">产品 · 材料 · 认证 · 交期</text>
+<rect x="638" y="950" width="416" height="56" rx="8" fill="#BDE6D7" stroke="#91B5DB" stroke-width="2"/>
+<text x="846.0" y="965.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">联系与发送策略</text>
+<text x="846.0" y="990.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">事实断言 · 页脚 · 抑制名单 · 域名池</text>
+<rect x="1108" y="950" width="416" height="56" rx="8" fill="#BDE6D7" stroke="#91B5DB" stroke-width="2"/>
+<text x="1316.0" y="965.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">客户与结果记忆</text>
+<text x="1316.0" y="990.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">客户实体 · 交互信号 · 流程经验</text>
+<polyline points="148,1050 1544,1050" fill="none" stroke="#DDE5EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="148" y="1070.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#536B83" text-anchor="start" dominant-baseline="central">琥珀色为人工环节。图示角色表示业务职责，当前系统未实现角色权限体系。</text>
+<text x="148" y="1095.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#536B83" text-anchor="start" dominant-baseline="central">RFQ 只生成回复草稿；跟进完成标记不等同于自动续发。当前范围不含订单、收款与物流。</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1230" viewBox="0 0 1600 1230" role="img" aria-labelledby="title desc">
+<title id="title">技术逻辑图 · Trade Copilot</title>
+<desc id="desc">Trade Copilot 当前实现的中文架构图。可编辑源文件与说明见同目录 README。</desc>
+<defs><marker id="arrow5092D5" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 4L0 8Z" fill="#5092D5"/></marker><marker id="arrowB9843D" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 4L0 8Z" fill="#B9843D"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1230" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<text x="148" y="55.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="34" font-weight="700" fill="#19334F" text-anchor="start" dominant-baseline="central">技术逻辑图</text>
+<text x="148" y="94.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#536B83" text-anchor="start" dominant-baseline="central">TRADE COPILOT   /   创建运行 → 节点执行 → 检查点 → 分支与信号恢复</text>
+<rect x="1400" y="37" width="144" height="38" rx="7" fill="#EAF7F0" stroke="#A6C9B3" stroke-width="2"/>
+<text x="1472" y="56.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#2B6950" text-anchor="middle" dominant-baseline="central">当前实现</text>
+<polyline points="148,120 1544,120" fill="none" stroke="#8CAFD5" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="126,156 116,156 116,260 126,260" fill="none" stroke="#7892AE" stroke-width="2" stroke-linejoin="round"/>
+<text x="74" y="191.72" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">接</text>
+<text x="74" y="224.28" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">入</text>
+<rect x="148" y="154" width="1396" height="108" rx="0" fill="#F3F7FD" stroke="#8CAFD5" stroke-width="2"/>
+<text x="166" y="178.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#19334F" text-anchor="start" dominant-baseline="central">任务创建</text>
+<rect x="168" y="198" width="318" height="46" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="327.0" y="209.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">API / CLI</text>
+<text x="327.0" y="232.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">提交任务与初始状态</text>
+<rect x="514" y="198" width="318" height="46" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="673.0" y="209.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">选择 WorkflowDefinition</text>
+<text x="673.0" y="232.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">注册节点与入口</text>
+<rect x="860" y="198" width="318" height="46" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="1019.0" y="209.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">生成 run_id</text>
+<text x="1019.0" y="232.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">创建 workflow_runs</text>
+<rect x="1206" y="198" width="318" height="46" rx="8" fill="#68A9EE" stroke="#91B5DB" stroke-width="2"/>
+<text x="1365.0" y="209.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">进入 RUNNING</text>
+<text x="1365.0" y="232.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">开始 step_until_pause</text>
+<polyline points="486,221 511,221" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="832,221 857,221" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="1178,221 1203,221" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="622,262 622,300" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="126,308 116,308 116,724 126,724" fill="none" stroke="#7892AE" stroke-width="2" stroke-linejoin="round"/>
+<text x="74" y="499.72" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">执</text>
+<text x="74" y="532.28" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">行</text>
+<rect x="148" y="306" width="948" height="420" rx="0" fill="#EAF7F0" stroke="#8CAFD5" stroke-width="2"/>
+<text x="166" y="330.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#19334F" text-anchor="start" dominant-baseline="central">持久化工作流引擎 · DurableWorkflowEngine</text>
+<rect x="172" y="364" width="266" height="68" rx="8" fill="#BDE6D7" stroke="#91B5DB" stroke-width="2"/>
+<text x="305.0" y="384.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">读取当前运行</text>
+<text x="305.0" y="411.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">current_node + state</text>
+<rect x="496" y="364" width="266" height="68" rx="8" fill="#BDE6D7" stroke="#91B5DB" stroke-width="2"/>
+<text x="629.0" y="384.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">执行业务节点</text>
+<text x="629.0" y="411.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">await handler(state)</text>
+<rect x="820" y="364" width="252" height="68" rx="8" fill="#BDE6D7" stroke="#91B5DB" stroke-width="2"/>
+<text x="946.0" y="384.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">正常返回</text>
+<text x="946.0" y="411.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">Transition</text>
+<polyline points="438,398 490,398" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="762,398 814,398" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="946,432 946,492" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="496" y="498" width="576" height="76" rx="8" fill="#CDE4FC" stroke="#91B5DB" stroke-width="2"/>
+<text x="784.0" y="522.68" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">保存 workflow_checkpoints</text>
+<text x="784.0" y="549.32" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">更新节点、业务数据与运行状态并提交</text>
+<polyline points="629,432 629,468 305,468 305,492" fill="none" stroke="#B9843D" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrowB9843D)"/>
+<rect x="172" y="498" width="266" height="76" rx="8" fill="#FFF0DD" stroke="#D4B181" stroke-width="2"/>
+<text x="305.0" y="523.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">节点异常 → FAILED</text>
+<text x="305.0" y="548.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">记录 error_message</text>
+<polyline points="784,574 784,630" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<rect x="172" y="636" width="900" height="64" rx="8" fill="#FFFFFF" stroke="#91B5DB" stroke-width="2"/>
+<text x="622.0" y="655.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">依据 Transition 继续、等待或结束</text>
+<text x="622.0" y="680.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">正常节点完成后保存检查点；外部调用发生在检查点写入之前</text>
+<rect x="1120" y="306" width="424" height="420" rx="0" fill="#F3F7FD" stroke="#8CAFD5" stroke-width="2"/>
+<text x="1138" y="330.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#19334F" text-anchor="start" dominant-baseline="central">节点能力与执行边界</text>
+<rect x="1140" y="364" width="384" height="52" rx="8" fill="#CDE4FC" stroke="#91B5DB" stroke-width="2"/>
+<text x="1332.0" y="390.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">工厂知识与本体记忆</text>
+<rect x="1140" y="438" width="384" height="52" rx="8" fill="#CDE4FC" stroke="#91B5DB" stroke-width="2"/>
+<text x="1332.0" y="464.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">模型 / 网站调研 / 邮箱验证 / ESP</text>
+<rect x="1140" y="512" width="384" height="52" rx="8" fill="#CDE4FC" stroke="#91B5DB" stroke-width="2"/>
+<text x="1332.0" y="538.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">PDF / DOCX / 图纸解析</text>
+<rect x="1140" y="602" width="384" height="94" rx="8" fill="#FFF0DD" stroke="#D4B181" stroke-width="2"/>
+<text x="1332.0" y="623.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">外部副作用与状态写入</text>
+<text x="1332.0" y="649.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">不是同一事务</text>
+<text x="1332.0" y="674.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">不保证投递恰好一次</text>
+<polyline points="622,726 622,760" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="126,768 116,768 116,898 126,898" fill="none" stroke="#7892AE" stroke-width="2" stroke-linejoin="round"/>
+<text x="74" y="816.72" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">分</text>
+<text x="74" y="849.28" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">支</text>
+<rect x="148" y="766" width="1396" height="134" rx="0" fill="#F3F7FD" stroke="#8CAFD5" stroke-width="2"/>
+<text x="166" y="790.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#19334F" text-anchor="start" dominant-baseline="central">状态转移</text>
+<rect x="168" y="820" width="260" height="58" rx="8" fill="#CDE4FC" stroke="#91B5DB" stroke-width="2"/>
+<text x="298.0" y="836.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">Next</text>
+<text x="298.0" y="861.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">RUNNING · 下一节点</text>
+<rect x="442" y="820" width="260" height="58" rx="8" fill="#FFF0DD" stroke="#91B5DB" stroke-width="2"/>
+<text x="572.0" y="836.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">Interrupt</text>
+<text x="572.0" y="861.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">WAITING_HUMAN</text>
+<rect x="716" y="820" width="260" height="58" rx="8" fill="#FFF0DD" stroke="#91B5DB" stroke-width="2"/>
+<text x="846.0" y="836.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">SleepUntil</text>
+<text x="846.0" y="861.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">WAITING_TIMER</text>
+<rect x="990" y="820" width="260" height="58" rx="8" fill="#EAF7F0" stroke="#91B5DB" stroke-width="2"/>
+<text x="1120.0" y="836.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">Complete</text>
+<text x="1120.0" y="861.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">COMPLETED</text>
+<rect x="1264" y="820" width="260" height="58" rx="8" fill="#EEF2F6" stroke="#91B5DB" stroke-width="2"/>
+<text x="1394.0" y="836.42" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">Cancel</text>
+<text x="1394.0" y="861.58" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="17" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">CANCELLED</text>
+<polyline points="126,938 116,938 116,1030 126,1030" fill="none" stroke="#7892AE" stroke-width="2" stroke-linejoin="round"/>
+<text x="74" y="967.72" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">恢</text>
+<text x="74" y="1000.28" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">复</text>
+<rect x="148" y="936" width="1396" height="96" rx="0" fill="#EAF7F0" stroke="#8CAFD5" stroke-width="2"/>
+<text x="166" y="960.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#19334F" text-anchor="start" dominant-baseline="central">信号恢复 · 重新进入节点执行</text>
+<rect x="168" y="978" width="416" height="44" rx="8" fill="#BDE6D7" stroke="#91B5DB" stroke-width="2"/>
+<text x="376.0" y="989.64" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">人工补充 / 批准 / 拒绝</text>
+<text x="376.0" y="1010.36" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">send_signal → RUNNING</text>
+<rect x="638" y="978" width="416" height="44" rx="8" fill="#BDE6D7" stroke="#91B5DB" stroke-width="2"/>
+<text x="846.0" y="989.64" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">显式定时扫描到期运行</text>
+<text x="846.0" y="1010.36" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">TIMER_FIRED → RUNNING</text>
+<rect x="1108" y="978" width="416" height="44" rx="8" fill="#BDE6D7" stroke="#91B5DB" stroke-width="2"/>
+<text x="1316.0" y="989.64" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">Next 直接继续；终态退出</text>
+<text x="1316.0" y="1010.36" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">异常进入 FAILED 供排查</text>
+<polyline points="126,1070 116,1070 116,1142 126,1142" fill="none" stroke="#7892AE" stroke-width="2" stroke-linejoin="round"/>
+<text x="74" y="1089.72" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">事</text>
+<text x="74" y="1122.28" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#536B83" text-anchor="middle" dominant-baseline="central">件</text>
+<rect x="148" y="1068" width="1396" height="76" rx="0" fill="#FFF0DD" stroke="#8CAFD5" stroke-width="2"/>
+<rect x="168" y="1082" width="318" height="48" rx="8" fill="#F7CFA0" stroke="#91B5DB" stroke-width="2"/>
+<text x="327.0" y="1094.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">ESP webhook</text>
+<text x="327.0" y="1117.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">按配置启用 HMAC</text>
+<rect x="514" y="1082" width="318" height="48" rx="8" fill="#F7CFA0" stroke="#91B5DB" stroke-width="2"/>
+<text x="673.0" y="1094.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">幂等信号</text>
+<text x="673.0" y="1117.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">provider + event_id</text>
+<rect x="860" y="1082" width="318" height="48" rx="8" fill="#F7CFA0" stroke="#91B5DB" stroke-width="2"/>
+<text x="1019.0" y="1094.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">匹配账号</text>
+<text x="1019.0" y="1117.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">取消活跃工作流</text>
+<rect x="1206" y="1082" width="318" height="48" rx="8" fill="#F7CFA0" stroke="#91B5DB" stroke-width="2"/>
+<text x="1365.0" y="1094.16" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">结果处理</text>
+<text x="1365.0" y="1117.84" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="16" font-weight="400" fill="#19334F" text-anchor="middle" dominant-baseline="central">抑制 / 域名健康 / 归因</text>
+<polyline points="486,1106 511,1106" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="832,1106 857,1106" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="1178,1106 1203,1106" fill="none" stroke="#5092D5" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow5092D5)"/>
+<polyline points="148,1150 1544,1150" fill="none" stroke="#DDE5EE" stroke-width="1" stroke-linejoin="round"/>
+<text x="148" y="1170.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#536B83" text-anchor="start" dominant-baseline="central">状态恢复通过 send_signal / tick_due_timers 驱动；启动 API 不会自动启动定时扫描。</text>
+<text x="148" y="1195.0" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif" font-size="14" font-weight="400" fill="#536B83" text-anchor="start" dominant-baseline="central">ESP 重复事件直接返回；取消依赖账号匹配。无分布式工作租约，不承诺并行执行安全。</text>
+</svg>

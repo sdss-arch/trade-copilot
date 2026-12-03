@@ -2,6 +2,9 @@
 
 [Documentation](README.md) / Architecture
 
+[Architecture diagrams / 架构图集](diagrams/README.md): technical framework, execution logic
+and business architecture, with editable draw.io sources and SVG/PNG exports.
+
 This document describes how the kernel is put together and how the Track A workflows use
 it. It is intentionally implementation-oriented; product and business material lives
 outside this repository.
@@ -338,13 +341,15 @@ golden suite in `examples/agent_eval_dataset.json` runs without network access.
 
 ## Track A workflows (`app/track_a/`)
 
-`register_track_a_workflows` builds two durable workflows:
+`register_track_a_workflows` builds three durable workflows:
 
 1. **`b2b_account_acquisition`** — customs signal → DNS/MX probe → website crawl → email
    pattern inference → verification gate → human form escalation (optional) → SDR draft
    → assertion gate → ESP dispatch → reply/bounce webhook handling → nurture.
 2. **`rfq_triage`** — text/PDF/drawing input → document inspection → RFQ parser or VLM
    extractor → structured breakdown → human review interrupt → reply draft.
+3. **`b2b_reactivation`** — factory event → dormant-account eligibility checks → draft
+   and assertions → human approval → shared dispatch and follow-up nodes.
 
 ### Account acquisition flow
 

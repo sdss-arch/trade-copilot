@@ -76,6 +76,7 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 | [配置参考](docs/configuration.md) | 环境变量与提供商行为 |
 | [HTTP API](docs/api.md) | 接口清单、鉴权与请求示例 |
 | [部署说明](docs/deployment.md) | 容器启动与当前运行限制 |
+| [架构图集](docs/diagrams/README.md) | 技术框架图、技术逻辑图、业务架构图 |
 | [架构设计](docs/architecture.md) | 模块职责、数据模型与工作流原理 |
 
 [文档中心](docs/README.md)提供阅读路径与仓库结构说明。

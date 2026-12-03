@@ -76,6 +76,7 @@ Open [API docs](http://127.0.0.1:8000/docs), or continue with the
 | [Configuration](docs/configuration.md) | Environment variables and provider behavior |
 | [HTTP API](docs/api.md) | Endpoints, authentication and request examples |
 | [Deployment](docs/deployment.md) | Containers and current operational limits |
+| [Architecture diagrams](docs/diagrams/README.md) | Three Chinese-labeled views: technical framework, execution logic and business architecture |
 | [Architecture](docs/architecture.md) | Modules, data model and workflow internals |
 
 The [documentation index](docs/README.md) includes reading paths and a repository map.

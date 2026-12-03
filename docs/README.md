@@ -2,8 +2,9 @@
 
 [English overview](../README.md) · [中文概览](../README.zh-CN.md)
 
-Guides describe the current implementation. Technical documentation is maintained in
-English; both repository overviews follow the same structure.
+Guides describe the current implementation. Technical guides are maintained in
+English; the architecture diagram collection uses Chinese captions. Both repository
+overviews follow the same structure.
 
 ## Reading paths / 阅读路径
 
@@ -12,7 +13,7 @@ English; both repository overviews follow the same structure.
 | Evaluate the project / 了解项目 | [Overview](../README.md) → [Current limits](deployment.md#current-limits) |
 | Run a workflow / 运行工作流 | [Getting started](getting-started.md) → [Configuration](configuration.md) |
 | Integrate a service / 对接服务 | [HTTP API](api.md) → [Configuration](configuration.md) |
-| Understand the internals / 理解实现 | [Architecture](architecture.md) |
+| Understand the internals / 理解实现 | [Architecture diagrams / 架构图集](diagrams/README.md) → [Architecture](architecture.md) |
 | Prepare a deployment / 准备部署 | [Deployment](deployment.md) → [Security policy](../SECURITY.md) |
 | Contribute / 参与开发 | [Contributing](../CONTRIBUTING.md) → [Changelog](../CHANGELOG.md) |
 
@@ -22,6 +23,7 @@ English; both repository overviews follow the same structure.
 - [Configuration](configuration.md): settings precedence, storage and provider variables.
 - [HTTP API](api.md): authentication, endpoints and RFQ request examples.
 - [Deployment](deployment.md): containers, persistence and operational boundaries.
+- [Architecture diagrams / 架构图集](diagrams/README.md): technical framework, execution logic and business architecture.
 - [Architecture](architecture.md): technology stack, modules, data model and state machines.
 
 ## Repository map / 仓库结构
