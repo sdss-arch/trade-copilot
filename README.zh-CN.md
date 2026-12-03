@@ -3,6 +3,7 @@
 **Track A：B2B 工业外贸 AI SDR + RFQ 智能研判。**
 
 [![CI](https://github.com/sdss-arch/trade-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/sdss-arch/trade-copilot/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/sdss-arch/trade-copilot/actions/workflows/codeql.yml/badge.svg)](https://github.com/sdss-arch/trade-copilot/actions/workflows/codeql.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
@@ -182,6 +183,13 @@ Dockerfile            容器镜像（非 root 用户）
 docker-compose.yml    API 服务与持久化 SQLite 卷
 pyproject.toml        包元数据与依赖
 ```
+
+## 路线图
+
+- 将 PostgreSQL + `pgvector` 适配器接入 FastAPI 运行时，并补充迁移工具。
+- 扩充离线评测集，为工作流/断言不变量增加属性测试。
+- 发布带版本号的 Docker 镜像与 Python 包。
+- 增加 Instantly、Smartlead、MillionVerifier、OpenAI 兼容模型之外的提供商适配器。
 
 ## 安全
 

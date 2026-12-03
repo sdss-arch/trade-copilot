@@ -3,6 +3,7 @@
 **Track A: B2B industrial AI SDR + RFQ triage.**
 
 [![CI](https://github.com/sdss-arch/trade-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/sdss-arch/trade-copilot/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/sdss-arch/trade-copilot/actions/workflows/codeql.yml/badge.svg)](https://github.com/sdss-arch/trade-copilot/actions/workflows/codeql.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 
@@ -191,6 +192,16 @@ Dockerfile            container image (non-root user)
 docker-compose.yml    API service with a persistent SQLite volume
 pyproject.toml        package metadata and dependencies
 ```
+
+## Roadmap
+
+- Wire the PostgreSQL + `pgvector` adapter into the FastAPI runtime and add migration
+  tooling.
+- Expand the offline eval suite and add property-based tests for workflow/assertion
+  invariants.
+- Publish versioned Docker images and a Python package.
+- Add provider adapters beyond Instantly, Smartlead, MillionVerifier and OpenAI-compatible
+  models.
 
 ## Security
 
